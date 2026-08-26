@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BÁ VÔ ĐÂY MÀ NÚT</title>
+
+    <style>
+    * { 
+        box-sizing:border-box;
+    }
+    body { margin:0;
+        height:100vhh;
+        display:flex;
+        justify-content:center;
+        background-color:rgb(150, 150, 255);
+        color:white;
+        font-family:Arial, Helvetica, sans-serif;
+        overflow:hidden;
+    }
+
+    #question {
+        text-align:center;
+    }
+
+    h1 {
+        font-size: 42px;
+        margin-bottom: 40px;
+    }
+
+    button { padding:15px 35px;
+        margin:10px;
+        border:none;
+        border-radius: 10px;
+        font-size: 22px;
+        cursor:pointer;
+    }
+
+    #yes { background-color:#4caf50;
+        color:whit;
+    }
+
+    #no { background:#e53935;
+        color:white;
+    }
+    #videoBox {
+        display:none;
+        position:fixed;
+        inset:0;
+        background:black;
+        justify-content:center;
+        align-items:center;
+    }
+
+    video {
+        width:100px;
+        height:100vh;
+        object-fit:cover;
+    }
+    </style>
+</head>
+<body>
+    
+    <div id="question">
+        <h1> DÁM MỞ KHÔNG?</h1>
+
+        <button id="YES">YES</button>
+        <button id="NO">NO</button>
+    </div>
+
+    <div id="videoBox">
+        <video id="scareVideo" controls>
+            <source src="scare.mp4" type="video/mp4">
+            Trình duyệt của bạn không hỗ trợ video.
+        </video>
+    </div>
+
+    <script>
+        const yes = document.getElementById('YES');
+        const no = document.getElementById('NO');
+
+        const question = document.getElementById('question');
+        const videoBox = document.getElementById('videoBox');
+        const video = document.getElementById('scareVideo');
+
+        function playScare() {
+            question.style.display = 'none';
+            videoBox.style.display = "flex";
+
+            video.play();
+        }
+
+        yes.addEventListener('click', playScare);
+        no.addEventListener('click', playScare);
+    </script>
+</body>
+</html>
